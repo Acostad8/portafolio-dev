@@ -14,10 +14,21 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState("inicio")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener("scroll", onScroll)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 50)
+      const sections = links.map((l) => l.href.slice(1))
+      for (const id of sections.reverse()) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 200) {
+          setActiveSection(id)
+          break
+        }
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
@@ -33,15 +44,23 @@ export default function Navbar() {
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-text-muted transition-colors hover:text-text"
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) => {
+            const isActive = activeSection === link.href.slice(1)
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`relative text-sm transition-colors ${
+                  isActive ? "text-text" : "text-text-muted hover:text-text"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-primary to-accent" />
+                )}
+              </a>
+            )
+          })}
         </div>
 
         <button
@@ -62,16 +81,21 @@ export default function Navbar() {
             className="glass absolute left-0 right-0 top-0 border-b border-white/10 pt-20 md:hidden"
           >
             <div className="flex flex-col gap-4 px-6 pb-6">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="text-lg text-text-muted transition-colors hover:text-text"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {links.map((link) => {
+                const isActive = activeSection === link.href.slice(1)
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={`text-lg transition-colors ${
+                      isActive ? "text-text" : "text-text-muted hover:text-text"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                )
+              })}
             </div>
           </motion.div>
         )}

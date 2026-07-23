@@ -8,23 +8,45 @@ const skills = [
     icon: Code2,
     title: "Frontend",
     description: "React, Next.js, TypeScript, Tailwind CSS, Framer Motion",
+    level: 92,
+    color: "from-primary to-indigo-400",
   },
   {
     icon: Server,
     title: "Backend",
     description: "Supabase, FastAPI, PostgreSQL, REST APIs, Serverless",
+    level: 85,
+    color: "from-accent to-cyan-400",
   },
   {
     icon: Palette,
     title: "Diseño",
     description: "UI/UX, shadcn/ui, sistemas de diseño, responsive design",
+    level: 80,
+    color: "from-purple-500 to-pink-400",
   },
   {
     icon: Zap,
     title: "Arquitectura",
     description: "Zero-Knowledge, multi-tenancy, PWA, Electron apps",
+    level: 78,
+    color: "from-amber-500 to-orange-400",
   },
 ]
+
+function SkillBar({ level, color }: { level: number; color: string }) {
+  return (
+    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-lighter/50">
+      <motion.div
+        initial={{ width: 0 }}
+        whileInView={{ width: `${level}%` }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        className={`h-full rounded-full bg-gradient-to-r ${color}`}
+      />
+    </div>
+  )
+}
 
 export default function About() {
   return (
@@ -78,10 +100,14 @@ export default function About() {
                   <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
                     <Icon size={20} className="text-primary" />
                   </div>
-                  <h3 className="font-semibold text-text">{skill.title}</h3>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold text-text">{skill.title}</h3>
+                    <span className="text-xs text-text-muted">{skill.level}%</span>
+                  </div>
                   <p className="mt-1 text-sm text-text-muted">
                     {skill.description}
                   </p>
+                  <SkillBar level={skill.level} color={skill.color} />
                 </div>
               )
             })}

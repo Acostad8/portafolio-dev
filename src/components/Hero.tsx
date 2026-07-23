@@ -1,9 +1,38 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
 
+const roles = [
+  "Desarrollador Full-Stack",
+  "Arquitecto de Software",
+  "Ingeniero Frontend",
+]
+
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [charIndex, setCharIndex] = useState(0)
+  const [deleting, setDeleting] = useState(false)
+
+  useEffect(() => {
+    const current = roles[roleIndex]
+    let timeout: ReturnType<typeof setTimeout>
+
+    if (!deleting && charIndex < current.length) {
+      timeout = setTimeout(() => setCharIndex((i) => i + 1), 80)
+    } else if (!deleting && charIndex === current.length) {
+      timeout = setTimeout(() => setDeleting(true), 2000)
+    } else if (deleting && charIndex > 0) {
+      timeout = setTimeout(() => setCharIndex((i) => i - 1), 40)
+    } else if (deleting && charIndex === 0) {
+      setDeleting(false)
+      setRoleIndex((i) => (i + 1) % roles.length)
+    }
+
+    return () => clearTimeout(timeout)
+  }, [charIndex, deleting, roleIndex])
+
   return (
     <section id="inicio" className="relative flex min-h-screen items-center justify-center overflow-hidden px-4">
       <div className="pointer-events-none absolute inset-0">
@@ -19,7 +48,8 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
         >
           <span className="mb-6 inline-block rounded-full bg-primary/10 px-4 py-2 text-sm text-primary">
-            Desarrollador Full-Stack
+            {roles[roleIndex].slice(0, charIndex)}
+            <span className="animate-pulse">|</span>
           </span>
         </motion.div>
 
@@ -74,7 +104,7 @@ export default function Hero() {
           <a href="https://github.com/Acostad8" target="_blank" rel="noopener noreferrer" className="text-text-muted transition-colors hover:text-text" aria-label="GitHub">
             <Github size={20} />
           </a>
-          <a href="#" className="text-text-muted transition-colors hover:text-text" aria-label="LinkedIn">
+          <a href="https://linkedin.com/in/Acostad8" target="_blank" rel="noopener noreferrer" className="text-text-muted transition-colors hover:text-text" aria-label="LinkedIn">
             <Linkedin size={20} />
           </a>
           <a href="#" className="text-text-muted transition-colors hover:text-text" aria-label="Email">

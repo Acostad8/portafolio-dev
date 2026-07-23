@@ -58,7 +58,7 @@ export default function Contact() {
           </a>
 
           <a
-            href="#"
+            href="https://linkedin.com/in/Acostad8"
             target="_blank"
             rel="noopener noreferrer"
             className="glass-card group col-span-full flex flex-col items-center rounded-2xl p-8 text-center sm:col-span-1"
@@ -67,7 +67,7 @@ export default function Contact() {
               <Linkedin size={24} className="text-primary" />
             </div>
             <h3 className="font-semibold text-text">LinkedIn</h3>
-            <p className="mt-1 text-sm text-text-muted">/in/tu-perfil</p>
+            <p className="mt-1 text-sm text-text-muted">/in/Acostad8</p>
           </a>
 
           <div className="glass-card col-span-full flex items-center justify-center gap-2 rounded-2xl p-4 text-sm text-text-muted">
